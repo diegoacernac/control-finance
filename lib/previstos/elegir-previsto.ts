@@ -12,6 +12,8 @@ export type PrevistoAbierto = {
   persona: string | null;
   patrones: string[];
   fechaEsperada: string | null;
+  // El préstamo del que sale: sus cuotas se saldan en orden, como las de un fijo.
+  origenMovimientoId: number | null;
 };
 
 export type EleccionPrevisto =
@@ -47,10 +49,15 @@ export function elegirPrevisto(
   // Varios previstos del mismo fijo (sueldo de noviembre parcial y el de
   // diciembre) no son ambigüedad: se salda el más antiguo. Varios fijos
   // distintos sí lo son.
-  const origenes = new Set(candidatos.map((p) => p.fijoId ?? `unico-${p.id}`));
+  const origenes = new Set(candidatos.map(origenDe));
   if (origenes.size > 1) return ambiguo(candidatos);
 
   return { resultado: "elegido", previsto: candidatos.sort(porFechaMasAntigua)[0] };
+}
+
+function origenDe(previsto: PrevistoAbierto): string {
+  if (previsto.fijoId !== null) return `fijo-${previsto.fijoId}`;
+  return previsto.origenMovimientoId !== null ? `prestamo-${previsto.origenMovimientoId}` : `unico-${previsto.id}`;
 }
 
 function ambiguo(previstos: PrevistoAbierto[]): EleccionPrevisto {

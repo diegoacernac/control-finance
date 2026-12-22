@@ -12,8 +12,8 @@ export type PrevistosAgrupados = {
 
 // Reparte los previstos en las secciones de la lista. Los resueltos son solo
 // los del mes en curso; los abiertos atrasados se muestran todos. "Más adelante"
-// trae los únicos (préstamos, bonos) de cualquier fecha y los fijos solo hasta
-// el mes siguiente: Planificar genera meses de fijos que aquí serían ruido.
+// trae los únicos (préstamos, bonos) de cualquier fecha; los fijos y las cuotas
+// de un préstamo, solo hasta el mes siguiente: los meses de más serían ruido.
 export function agruparPrevistos(previstos: PrevistoPanel[], hoy: string, finDeMes: string): PrevistosAgrupados {
   const abiertos = previstos.filter(estaAbierto).sort(porFecha);
   const conFecha = abiertos.filter((p) => p.fechaEsperada !== null);
@@ -25,7 +25,7 @@ export function agruparPrevistos(previstos: PrevistoPanel[], hoy: string, finDeM
     proximos: conFecha.filter((p) => p.fechaEsperada! >= hoy && p.fechaEsperada! <= finDeMes),
     sinFecha: abiertos.filter((p) => p.fechaEsperada === null),
     masAdelante: conFecha.filter(
-      (p) => p.fechaEsperada! > finDeMes && (p.fijoId === null || p.fechaEsperada! <= finDelMesSiguiente),
+      (p) => p.fechaEsperada! > finDeMes && ((p.fijoId === null && p.numeroCuota === null) || p.fechaEsperada! <= finDelMesSiguiente),
     ),
     resueltos: previstos
       .filter((p) => !estaAbierto(p) && p.fechaEsperada !== null && p.fechaEsperada >= inicio && p.fechaEsperada <= finDeMes)

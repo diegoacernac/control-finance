@@ -48,14 +48,21 @@
   color: var(--tinta);
 }
 
+.enlaceAjustes,
 .salir {
   width: 100%;
   min-height: 44px;
   background: none;
   border: 0;
+  color: inherit;
   cursor: pointer;
   font-weight: 500;
   text-align: left;
+}
+
+.enlaceAjustes {
+  padding: 11px 0;
+  text-decoration: none;
 }
 
 .salir:disabled {

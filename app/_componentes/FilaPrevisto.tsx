@@ -77,7 +77,10 @@ function detalles(previsto: PrevistoPanel): string[] {
     const verbo = previsto.tipo === "ingreso" ? "recibiste" : "pagaste";
     partes.push(`${verbo} ${formatearCifra(previsto.pagadoCentimos)} de ${formatearCifra(previsto.montoEsperadoCentimos)}`);
   }
-  if (previsto.prestadoCentimos !== null) {
+  if (previsto.prestadoCentimos !== null && previsto.tipo === "egreso") {
+    partes.push(`te prestaron ${formatearCifra(previsto.prestadoCentimos)}`);
+  }
+  if (previsto.prestadoCentimos !== null && previsto.tipo === "ingreso") {
     const ganancia = previsto.montoEsperadoCentimos - previsto.prestadoCentimos;
     partes.push(`prestaste ${formatearCifra(previsto.prestadoCentimos)}`);
     if (ganancia > 0) partes.push(`ganas ${formatearCifra(ganancia)}`);

@@ -126,6 +126,7 @@ describe("validarPrestamo", () => {
 describe("devolución de préstamo frente a otros cobros de la misma persona", () => {
   const previsto = (campos: Partial<PrevistoAbierto> & Pick<PrevistoAbierto, "id" | "nombre" | "patrones">): PrevistoAbierto => ({
     fijoId: null,
+    origenMovimientoId: null,
     tipo: "ingreso",
     categoriaId: 1,
     categoriaNombre: "Préstamos",

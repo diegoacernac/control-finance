@@ -8,6 +8,7 @@ function previsto(campos: Partial<PrevistoAbierto> & Pick<PrevistoAbierto, "nomb
   return {
     id: siguienteId++,
     fijoId: null,
+    origenMovimientoId: null,
     tipo: "egreso",
     categoriaId: 1,
     categoriaNombre: "Plataformas",

@@ -21,6 +21,8 @@ Registrar un movimiento debe costar una frase. El texto se convierte en monto, m
 - Varios previstos del mismo fijo → se salda el más antiguo. Varios fijos, o persona no mencionada → ambiguo, queda por revisar.
 - Estado: desde el 90% del esperado es `confirmado`; por debajo, `parcial` (sueldo en partes). Un solo cobro que confirma actualiza el monto de referencia del fijo (precios y tipo de cambio que varían).
 - Cuotas: los omitidos no cuentan (el turno propio en la junta). Si se omite un previsto después de generar los siguientes, la numeración de esos queda corrida en uno.
+- Editar el monto (`cambiar_monto_fijo`) vale para lo pendiente desde hoy; lo atrasado y lo pagado en parte conservan el anterior. `fijos.monto_vigente_desde` evita que confirmar un pago atrasado, con el monto viejo, deshaga el cambio.
+- Pausar (`cambiar_pausa_fijo`) borra lo pendiente desde hoy y deja lo atrasado. Reactivar mueve `vigente_desde` a hoy: los meses en pausa no vuelven como atrasos y las cuotas siguen su numeración.
 - Los datos personales (fijos, saldos) se cargan con SQL en `supabase/datos-personales/`, ignorado por git.
 
 ## Préstamos otorgados
@@ -28,7 +30,8 @@ Registrar un movimiento debe costar una frase. El texto se convierte en monto, m
 - La devolución se reconoce por el nombre y por "préstamo". Si el texto también coincide con otro previsto de la misma persona por algo más que el nombre ("gaby me pagó disney"), gana ese. Un "gaby me pagó 15" sin decir "disney" va al préstamo.
 - Los previstos únicos no tienen ventana de anticipación: una devolución adelantada se asocia igual.
 - Eliminar el movimiento del préstamo elimina su devolución.
-- No se registran deudas (cuando te prestan); no se usan por ahora.
+- Que te presten = un movimiento de ingreso en "Préstamo recibido" más un previsto de egreso por cuota en "Devolución de préstamo". Ninguna de las dos categorías cuenta como gasto. Si el dinero no pasó por la cuenta, el movimiento va sin cuenta y no toca el saldo.
+- Para reconocer una devolución, el texto debe decir "préstamo" o "deuda" y el nombre: un plin a esa persona puede ser otra cosa. Las cuotas de un mismo préstamo se saldan de la más antigua a la más nueva.
 
 ## Tipo elegido
 - El atajo y la web preguntan primero Pago, Cobro o Préstamo. Pago y Cobro fijan el tipo del movimiento por encima de lo que diga el texto; sin elección, se deduce como antes.
@@ -49,7 +52,7 @@ Registrar un movimiento debe costar una frase. El texto se convierte en monto, m
 - Gasto variable: monto mensual en `planificacion`. En el mes actual se resta lo que falta: estimado − egresos en soles sin previsto que cuentan como gasto.
 - Ahorro: un fijo en la categoría Ahorro (`cuenta_como_gasto = false`), configurado con `configurar_ahorro`, que rehace los previstos pendientes desde hoy.
 - Planeado: previsto único con `planeado = true` y el nombre completo como patrón. Se quita solo si no tiene pagos.
-- Planificar genera previstos de fijos hasta el fin del rango (máximo 12 meses). En el panel, "Más adelante" muestra los únicos de cualquier fecha y los fijos solo hasta el mes siguiente.
+- Planificar genera previstos de fijos hasta el fin del rango (máximo 12 meses). En el panel, "Más adelante" muestra los únicos de cualquier fecha; los fijos y las cuotas de préstamos, solo hasta el mes siguiente.
 
 ## Cuentas y saldo
 - Saldo base conocido (el del banco) en un momento; suman/restan los movimientos en soles de fechas posteriores, o del mismo día registrados después. Vista `saldos_cuentas`.
@@ -66,7 +69,7 @@ Registrar un movimiento debe costar una frase. El texto se convierte en monto, m
 - Aparición al hacer scroll (`app/aparicion.module.css`): solo CSS, ligada al scroll; las filas suben, los títulos se trazan y las franjas crecen desde su eje. Sin soporte del navegador o con "reducir movimiento", todo se ve completo.
 - Menú en el layout: barra en escritorio, cápsula flotante en el celular. Incluye "Anotar", por eso las acciones revalidan el layout completo.
 - Registro desde la web con el mismo parser que el atajo. Edición de monto, fecha, descripción y destino de cualquier movimiento desde Historial; la función `editar_movimiento` recalcula el previsto anterior y el nuevo. Tipo y moneda no se editan (se elimina y se vuelve a registrar).
-- Pendiente: editar y pausar fijos, editar reglas, préstamos recibidos, actualizar saldo base, crear regla al corregir.
+- Pendiente: editar el día o la categoría de un fijo, editar reglas, actualizar saldo base, crear regla al corregir.
 
 ## Fases
 1. **Base** (hecha): esquema, parser, reglas, `POST /api/movimientos` con token, atajo de iOS.

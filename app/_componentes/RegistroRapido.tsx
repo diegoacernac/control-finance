@@ -5,7 +5,7 @@ import { fechaEnLima } from "@/lib/fechas/lima.ts";
 import { LARGO_MAXIMO_TEXTO } from "@/lib/movimientos/limites.ts";
 import { registrarDesdeWeb } from "../acciones.ts";
 import estilos from "../panel.module.css";
-import { FormularioPrestamo } from "./FormularioPrestamo.tsx";
+import { RegistroPrestamo } from "./RegistroPrestamo.tsx";
 
 type TipoRegistro = "pago" | "cobro" | "prestamo";
 
@@ -40,7 +40,7 @@ export function RegistroRapido() {
         ))}
       </div>
 
-      {tipo === "prestamo" ? <FormularioPrestamo hoy={fechaEnLima(new Date())} /> : <FormularioMovimiento tipo={tipo} />}
+      {tipo === "prestamo" ? <RegistroPrestamo hoy={fechaEnLima(new Date())} /> : <FormularioMovimiento tipo={tipo} />}
     </>
   );
 }

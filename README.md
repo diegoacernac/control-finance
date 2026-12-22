@@ -23,7 +23,7 @@ La página principal muestra cuánto tienes hoy y cuánto tendrías cada día de
 
 Para activarla:
 
-1. Ejecuta las migraciones `20261112000004_vistas_y_acciones_web.sql`, `20261112000005_editar_movimiento.sql`, `20261118000006_prestamos_y_confirmar.sql`, `20261119000007_correos_banco.sql` y `20261119000008_planificacion.sql`, en ese orden.
+1. Ejecuta las migraciones `20261112000004_vistas_y_acciones_web.sql`, `20261112000005_editar_movimiento.sql`, `20261118000006_prestamos_y_confirmar.sql`, `20261119000007_correos_banco.sql`, `20261119000008_planificacion.sql` y `20261222000009_fijos_y_prestamos_recibidos.sql`, en ese orden.
 2. Agrega `SUPABASE_PUBLISHABLE_KEY` y `CORREO_PROPIETARIO` en `.env.local` y en Vercel.
 3. En Supabase → Authentication → URL Configuration, pon tu URL de Vercel como **Site URL** y agrega en **Redirect URLs** `https://<tu-app>.vercel.app/auth/confirmar` y `http://localhost:3000/auth/confirmar`.
 4. Después de entrar por primera vez, desactiva "Allow new users to sign up" en Supabase → Authentication → Sign In / Providers. Así nadie más puede crear una cuenta en tu proyecto.
@@ -37,6 +37,7 @@ En `/planificar` (enlace arriba del panel) ves los próximos meses: con cuánto 
 - **Rango:** mes siguiente, 3 o 6 meses, o fechas libres hasta 12 meses. **Filtro:** todo, gastos o ingresos.
 - **Omitir** un pago futuro (por ejemplo, cancelar HBO desde marzo) recalcula los meses siguientes.
 - **Planeado:** compras, viajes o ingresos que aún no pasan. Al registrar el gasto real con su nombre ("viaje cusco pasajes 800") se descuenta del planeado.
+- **Tus fijos:** cambia el monto de un fijo o ponlo en pausa. Vale desde hoy; lo atrasado se queda como estaba.
 - **Ahorro mensual:** un fijo en la categoría Ahorro. Resta del saldo pero no cuenta como gasto. Confírmalo cuando muevas la plata a la alcancía.
 - **Gasto variable:** lo que esperas gastar al mes fuera de los fijos (por defecto S/ 450). En el mes actual se resta solo lo que falta.
 

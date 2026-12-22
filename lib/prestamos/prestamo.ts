@@ -29,10 +29,8 @@ export function leerPersonaYMonto(texto: string): { persona: string; montoCentim
 }
 
 export function validarPrestamo(datos: PrestamoNuevo, hoy: string): ResultadoPrestamo {
-  const persona = datos.persona.trim();
-  if (!persona || persona.length > LARGO_MAXIMO_PERSONA || !NOMBRE_VALIDO.test(persona)) {
-    return { ok: false, error: "Escribe a quién le prestas, solo el nombre." };
-  }
+  const persona = leerNombreDePersona(datos.persona);
+  if (persona === null) return { ok: false, error: "Escribe a quién le prestas, solo el nombre." };
   if (datos.montoCentimos <= 0 || datos.devolucionCentimos <= 0) {
     return { ok: false, error: "Los montos deben ser mayores a cero." };
   }
@@ -40,7 +38,13 @@ export function validarPrestamo(datos: PrestamoNuevo, hoy: string): ResultadoPre
     return { ok: false, error: "La fecha de devolución debe ser hoy o después." };
   }
 
-  return { ok: true, prestamo: { ...datos, persona: formatearNombre(persona) ?? persona } };
+  return { ok: true, prestamo: { ...datos, persona } };
+}
+
+export function leerNombreDePersona(texto: string): string | null {
+  const nombre = texto.trim();
+  if (!nombre || nombre.length > LARGO_MAXIMO_PERSONA || !NOMBRE_VALIDO.test(nombre)) return null;
+  return formatearNombre(nombre) ?? nombre;
 }
 
 // Palabras con que se reconoce la devolución al dictarla: el nombre y

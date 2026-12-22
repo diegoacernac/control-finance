@@ -15,6 +15,7 @@ import { ListaDelRango } from "./_componentes/ListaDelRango.tsx";
 import { Planeados } from "./_componentes/Planeados.tsx";
 import { PlanDeMeses } from "./_componentes/PlanDeMeses.tsx";
 import { SelectorRango } from "./_componentes/SelectorRango.tsx";
+import { TusFijos } from "./_componentes/TusFijos.tsx";
 import { TotalesPorCategoria } from "./_componentes/TotalesPorCategoria.tsx";
 import estilos from "./planificar.module.css";
 
@@ -58,6 +59,7 @@ export default async function PaginaPlanificar({ searchParams }: PageProps<"/pla
         <div className={estilos.lateral}>
           <TotalesPorCategoria totales={totalesPorCategoria(grupos)} />
           <CuotasQueTerminan cuotas={cuotasQueTerminan(datos.previstos, hoy, hasta)} />
+          <TusFijos fijos={datos.fijos} />
           <Planeados planeados={planeadosPendientes(datos.previstos)} categorias={datos.categorias} hoy={hoy} />
           <AjustesPlan
             ahorroMensual={datos.ahorroMensual}

@@ -13,6 +13,7 @@ type FilaPrevistoAbierto = {
   persona: string | null;
   patrones: string[];
   fecha_esperada: string | null;
+  origen_movimiento_id: number | null;
 };
 
 // Antes de leer, genera los previstos que falten hasta donde alcanza la
@@ -29,7 +30,7 @@ export async function cargarPrevistosAbiertos(
 
   const { data, error } = await supabase
     .from("previstos_abiertos")
-    .select("id, fijo_id, nombre, tipo, categoria_id, categoria_nombre, persona, patrones, fecha_esperada")
+    .select("id, fijo_id, nombre, tipo, categoria_id, categoria_nombre, persona, patrones, fecha_esperada, origen_movimiento_id")
     .eq("tipo", tipo)
     .overrideTypes<FilaPrevistoAbierto[], { merge: false }>();
   if (error) throw new Error(`No se pudieron cargar los previstos: ${error.message}`);
@@ -44,5 +45,6 @@ export async function cargarPrevistosAbiertos(
     persona: fila.persona,
     patrones: fila.patrones,
     fechaEsperada: fila.fecha_esperada,
+    origenMovimientoId: fila.origen_movimiento_id,
   }));
 }
