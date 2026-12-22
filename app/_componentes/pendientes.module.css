@@ -1,0 +1,25 @@
+.detalle {
+  color: var(--tenue);
+  font-size: 14px;
+}
+
+.tarde {
+  color: var(--egreso);
+  font-weight: 500;
+}
+
+.lado {
+  display: grid;
+  gap: 5px;
+  justify-items: end;
+  align-self: start;
+}
+
+.lado > span {
+  font-size: 16px;
+}
+
+.confirmacion {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}

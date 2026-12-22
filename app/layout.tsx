@@ -1,10 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, IBM_Plex_Mono } from "next/font/google";
+import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { leerTema } from "@/lib/tema.ts";
+import { MenuAjustes } from "./_componentes/MenuAjustes.tsx";
+import { Navegacion } from "./_componentes/Navegacion.tsx";
 import "./globals.css";
 
+// opsz: a tamaño de cartel las cifras usan el corte de alto contraste de la letra.
 const fuenteTitulo = Fraunces({
   variable: "--fuente-titulo",
+  subsets: ["latin"],
+  axes: ["opsz"],
+});
+
+const fuenteTexto = IBM_Plex_Sans({
+  variable: "--fuente-texto",
   subsets: ["latin"],
 });
 
@@ -24,22 +33,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const COLOR_PAPEL_CLARO = "#f4efe6";
-const COLOR_PAPEL_OSCURO = "#171411";
-
-// El color de la barra del navegador sigue el tema elegido, no solo el del sistema.
-export async function generateViewport(): Promise<Viewport> {
-  const tema = await leerTema();
-  if (tema === "claro") return { themeColor: COLOR_PAPEL_CLARO, colorScheme: "light" };
-  if (tema === "oscuro") return { themeColor: COLOR_PAPEL_OSCURO, colorScheme: "dark" };
-
-  return {
-    themeColor: [
-      { media: "(prefers-color-scheme: light)", color: COLOR_PAPEL_CLARO },
-      { media: "(prefers-color-scheme: dark)", color: COLOR_PAPEL_OSCURO },
-    ],
-  };
-}
+// Sin esto env(safe-area-inset-bottom) vale 0 y el menú taparía la barra del iPhone.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 // El tema se lee en el servidor y va en el HTML: así no hay parpadeo al cargar.
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -49,9 +44,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       data-tema={tema === "auto" ? undefined : tema}
-      className={`${fuenteTitulo.variable} ${fuenteDatos.variable}`}
+      className={`${fuenteTitulo.variable} ${fuenteTexto.variable} ${fuenteDatos.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <Navegacion ajustes={<MenuAjustes tema={tema} />} />
+        {children}
+      </body>
     </html>
   );
 }

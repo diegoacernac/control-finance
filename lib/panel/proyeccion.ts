@@ -7,7 +7,7 @@ export type Proyeccion = {
   cierreCentimos: number;
 };
 
-export function estaAbierto(previsto: PrevistoPanel): boolean {
+export function estaAbierto(previsto: Pick<PrevistoPanel, "estado">): boolean {
   return previsto.estado === "pendiente" || previsto.estado === "parcial";
 }
 

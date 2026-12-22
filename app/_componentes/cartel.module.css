@@ -1,0 +1,231 @@
+/* El cartel: la cifra protagonista sobre el color del estado. Dentro, los
+   nombres de color apuntan a los del cartel, así cualquier botón o lista común
+   se ve bien sin reglas aparte. */
+.cartel {
+  --tinta: var(--cartel-tinta);
+  --tenue: var(--cartel-tenue);
+  --regla: var(--cartel-regla);
+  --papel: var(--cartel);
+  color: var(--tinta);
+}
+
+.portada {
+  display: grid;
+  gap: 20px;
+  padding: 18px var(--margen) 20px;
+}
+
+.cuando {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.cifra {
+  margin: 12px 0 14px -0.03em;
+  font: 800 clamp(4rem, 21vw, 9.5rem) / 0.86 var(--fuente-titulo), serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+/* El signo menos de Fraunces es un hilo a este tamaño: va en la letra de texto. */
+.menos {
+  margin-right: 0.06em;
+  font: 500 0.62em/1 var(--fuente-texto), sans-serif;
+  vertical-align: 0.16em;
+}
+
+.decimales {
+  font-size: 0.36em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.frase {
+  max-width: 36ch;
+  min-height: 2.8em;
+  font-size: 17px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.cuentas {
+  color: var(--tenue);
+  font-size: 14px;
+}
+
+.desglose > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--regla);
+}
+
+.desglose > div:last-child {
+  border-top: 2px solid var(--tinta);
+  font-weight: 600;
+}
+
+.desglose dd {
+  font-family: var(--fuente-datos), monospace;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ¿Y si no te pagan? */
+
+.dilema {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 16px;
+  border: 2px solid var(--tinta);
+}
+
+.dilema button {
+  min-height: 46px;
+  padding: 6px 8px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dilema button[aria-pressed="true"] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+/* Tira: cada casilla es un día y su barra, el saldo que tendrías. */
+
+.tira {
+  border-top: 2px solid var(--tinta);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.tira::-webkit-scrollbar {
+  display: none;
+}
+
+.casillas {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  padding: 0 calc(var(--margen) - 4px);
+}
+
+.casilla {
+  flex: 1 0 46px;
+  padding: 10px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+.casilla:focus-visible {
+  outline-offset: -4px;
+}
+
+.grafico {
+  position: relative;
+  display: block;
+  height: 100px;
+  margin: 0 4px;
+}
+
+.cero {
+  position: absolute;
+  inset-inline: -4px;
+  height: 1px;
+  background: var(--regla);
+}
+
+.barra {
+  position: absolute;
+  inset-inline: 0;
+  min-height: 2px;
+  background: var(--tinta);
+  opacity: 0.58;
+  transition: top 0.45s cubic-bezier(0.3, 0.8, 0.3, 1), height 0.45s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+/* Bajo cero va rayada: que no dependa solo del color. */
+.bajoCero {
+  background: repeating-linear-gradient(135deg, var(--tinta) 0 2px, transparent 2px 6px);
+  border: 1.5px solid var(--tinta);
+}
+
+.casilla[aria-pressed="true"] .barra,
+.casilla:hover .barra {
+  opacity: 1;
+}
+
+.pie {
+  display: block;
+  margin: 6px 3px 0;
+  padding: 6px 0 5px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.pie strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.casilla[aria-pressed="true"] .pie {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.marcas {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  height: 6px;
+  margin-top: 5px;
+}
+
+.marcaPago,
+.marcaCobro {
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 50%;
+}
+
+.marcaPago {
+  background: var(--tinta);
+}
+
+@media (min-width: 900px) {
+  .portada {
+    grid-template-columns: minmax(0, 1fr) 350px;
+    align-items: end;
+    gap: 56px;
+    padding-block: 30px;
+  }
+
+  .cifra {
+    font-size: clamp(6rem, 11.5vw, 9.5rem);
+  }
+
+  .frase {
+    max-width: 44ch;
+    font-size: 19px;
+  }
+
+  .casilla {
+    flex-basis: 40px;
+  }
+
+  .grafico {
+    height: 116px;
+  }
+}

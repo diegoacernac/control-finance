@@ -11,7 +11,7 @@ export function TotalesPorCategoria({ totales }: { totales: TotalCategoria[] }) 
 
   return (
     <section aria-labelledby="titulo-categorias">
-      <h2 id="titulo-categorias" className={estilos.titulo}>
+      <h2 id="titulo-categorias" className={estilosPanel.titulo}>
         Por categoría
       </h2>
       <Grupo titulo="Gastos" totales={gastos} clase={estilosPanel.egreso} />
@@ -28,7 +28,7 @@ function Grupo({ titulo, totales, clase }: { titulo: string; totales: TotalCateg
     <>
       <h3 className={estilosPanel.subtitulo}>
         {titulo}
-        <span className={estilos.totalesGrupo}>{formatearCifra(suma)}</span>
+        <span className={estilosPanel.cifra}>{formatearCifra(suma)}</span>
       </h3>
       <ul className={estilosPanel.lista}>
         {totales.map((total) => (

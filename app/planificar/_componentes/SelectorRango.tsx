@@ -22,13 +22,13 @@ const TIPOS: { valor: FiltroTipo; etiqueta: string }[] = [
 export function SelectorRango({ rango, hoy }: { rango: RangoPlan; hoy: string }) {
   return (
     <section aria-label="Periodo de planificación" className={estilos.selector}>
-      <nav aria-label="Rango" className={estilos.segmentos}>
+      <nav aria-label="Rango" className={estilosPanel.opciones}>
         {VISTAS.map((vista) => (
           <Link
             key={vista.valor}
             href={enlace({ ver: vista.valor, tipo: rango.tipo })}
             aria-current={rango.vista === vista.valor ? "page" : undefined}
-            className={estilos.segmento}
+            className={estilosPanel.opcion}
           >
             {vista.etiqueta}
           </Link>
@@ -94,14 +94,14 @@ function enlace(parametros: Record<string, string>): string {
 
 export function SelectorTipo({ rango }: { rango: RangoPlan }) {
   return (
-    <nav aria-label="Filtrar movimientos previstos" className={estilos.segmentos}>
+    <nav aria-label="Filtrar movimientos previstos" className={estilosPanel.opciones}>
       {TIPOS.map((tipo) => (
         <Link
           key={tipo.valor}
           scroll={false}
           href={enlace({ ...parametrosDeVista(rango), tipo: tipo.valor })}
           aria-current={rango.tipo === tipo.valor ? "page" : undefined}
-          className={estilos.segmento}
+          className={estilosPanel.opcion}
         >
           {tipo.etiqueta}
         </Link>

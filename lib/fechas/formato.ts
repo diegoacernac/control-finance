@@ -24,3 +24,13 @@ export function nombreDelMes(fechaIso: string): string {
 export function fechaLarga(fechaIso: string): string {
   return formatoFechaLarga.format(comoFecha(fechaIso));
 }
+
+const INICIALES_DE_SEMANA = ["D", "L", "M", "M", "J", "V", "S"];
+
+export function inicialDelDia(fechaIso: string): string {
+  return INICIALES_DE_SEMANA[comoFecha(fechaIso).getUTCDay()];
+}
+
+export function mesCorto(fechaIso: string): string {
+  return nombreDelMes(fechaIso).slice(0, 3);
+}

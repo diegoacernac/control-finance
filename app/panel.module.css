@@ -1,208 +1,87 @@
-.panel {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 16px 16px 72px;
+/* Piezas comunes a todas las pantallas: títulos, listas, botones y formularios. */
+
+/* La hoja clara que va debajo del cartel */
+
+.contenido {
+  flex: 1;
   display: grid;
-  gap: 32px;
-}
-
-/* En el celular las acciones bajan a una segunda fila en vez de ensanchar la página. */
-.cabecera {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px 16px;
-  border-bottom: 1.5px solid var(--tinta);
-  padding-bottom: 10px;
-}
-
-.marca {
-  font-family: var(--fuente-titulo), serif;
-  font-size: 22px;
-  font-weight: 600;
-  font-style: italic;
-  letter-spacing: -0.01em;
-}
-
-.acciones {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 16px;
-}
-
-.selectorTema {
-  display: flex;
-  border: 1px solid var(--tinta);
-}
-
-.opcionTema {
-  background: none;
-  border: 0;
-  cursor: pointer;
-  font-size: 12px;
-  padding: 4px 8px;
-  color: var(--tenue);
-}
-
-.opcionTema + .opcionTema {
-  border-left: 1px solid var(--tinta);
-}
-
-.opcionTema[aria-pressed="true"] {
-  background: var(--tinta);
-  color: var(--papel);
-}
-
-.fechaHoy {
-  color: var(--tenue);
-  font-size: 13px;
-}
-
-.fechaHoy::first-letter {
-  text-transform: uppercase;
-}
-
-.columna {
-  display: grid;
-  gap: 36px;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  min-width: 0;
+  gap: 42px;
+  padding: 30px var(--margen) calc(110px + env(safe-area-inset-bottom));
+  background: var(--papel);
 }
 
-/* Resumen: el bloque invertido que responde "con cuánto cierro el mes". */
-
-.resumen {
-  background: var(--bloque-fondo);
-  color: var(--bloque-texto);
-  padding: 22px 20px 0;
-}
-
-.resumenEtiqueta {
-  font-family: var(--fuente-titulo), serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 17px;
-  color: var(--bloque-tenue);
-}
-
-.resumenCifra {
-  font-family: var(--fuente-titulo), serif;
-  font-weight: 600;
-  font-size: clamp(3.25rem, 17vw, 4.75rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  margin: 6px 0 14px;
-}
-
-.resumenMoneda {
-  font-size: 0.36em;
-  font-weight: 400;
-  letter-spacing: 0;
-  margin-right: 0.2em;
-}
-
-.resumenDecimales {
-  font-size: 0.42em;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-.resumenHoy {
-  font-size: 14px;
-}
-
-.cuentas {
-  list-style: none;
-  color: var(--bloque-tenue);
-  font-size: 13px;
-  margin-top: 4px;
-}
-
-.cuentas li {
+.pagina {
+  flex: 1;
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  max-width: 240px;
+  flex-direction: column;
 }
 
-.par {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 20px -20px 0;
-  border-top: 1px solid var(--bloque-tenue);
+@media (min-width: 900px) {
+  .contenido {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 40px;
+    padding-block: 44px 72px;
+  }
+
+  .contenido > .ancha {
+    grid-column: 1 / -1;
+  }
 }
 
-.par > div {
-  padding: 12px 20px 16px;
-}
-
-.par > div + div {
-  border-left: 1px solid var(--bloque-tenue);
-}
-
-.par dt {
-  font-size: 12px;
-  color: var(--bloque-tenue);
-}
-
-.par dd {
-  font-size: 19px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.parIngreso {
-  color: var(--bloque-ingreso);
-}
-
-.parEgreso {
-  color: var(--bloque-egreso);
-}
-
-/* Títulos y textos comunes */
+/* Títulos y textos */
 
 .titulo {
-  font-family: var(--fuente-titulo), serif;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin-bottom: 10px;
+  font: 700 25px/1.1 var(--fuente-titulo), serif;
+  letter-spacing: -0.015em;
+}
+
+.cabeceraTitulo {
+  composes: traza from "./aparicion.module.css";
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--tinta);
+}
+
+.cabeceraTitulo .cifra {
+  font-size: 17px;
+  font-weight: 500;
 }
 
 .subtitulo {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--tenue);
-  border-bottom: 1.5px solid var(--tinta);
-  padding-bottom: 4px;
-  margin-top: 18px;
-}
-
-.titulo + .subtitulo {
-  margin-top: 0;
-}
-
-.subtituloAtrasado {
-  color: var(--egreso);
-  border-color: var(--egreso);
-}
-
-.vacio,
-.nota {
-  color: var(--tenue);
-  font-family: var(--fuente-titulo), serif;
-  font-style: italic;
+  composes: traza from "./aparicion.module.css";
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--tinta);
   font-size: 15px;
+  font-weight: 600;
+}
+
+.fecha {
+  display: inline-block;
+}
+
+.fecha::first-letter {
+  text-transform: uppercase;
+}
+
+.vacio {
+  color: var(--tenue);
+  padding: 13px 0;
 }
 
 .cifra {
+  font-family: var(--fuente-datos), monospace;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
   text-align: right;
+  white-space: nowrap;
 }
 
 .ingreso {
@@ -214,7 +93,7 @@
 }
 
 .tachado {
-  color: var(--regla);
+  color: var(--tenue);
   text-decoration: line-through;
 }
 
@@ -227,101 +106,6 @@
   white-space: nowrap;
 }
 
-/* Calendario */
-
-.semana,
-.calendario {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
-}
-
-.semana {
-  color: var(--tenue);
-  font-size: 12px;
-  text-align: center;
-  margin-bottom: 5px;
-}
-
-.calendario {
-  list-style: none;
-}
-
-.dia {
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  border: 1.5px solid var(--tinta);
-}
-
-.diaSinPagos {
-  border: 1px dotted var(--regla);
-  color: var(--regla);
-}
-
-.diaPendiente {
-  font-weight: 500;
-}
-
-.diaParcial {
-  font-weight: 500;
-  box-shadow: inset 0 -7px 0 var(--tinta);
-}
-
-.diaResuelto {
-  background: var(--tinta);
-  color: var(--papel);
-}
-
-.diaAtrasado {
-  border-color: var(--egreso);
-  color: var(--egreso);
-  font-weight: 500;
-}
-
-.diaHoy {
-  outline: 2px solid var(--tinta);
-  outline-offset: 2px;
-  color: var(--tinta);
-  font-weight: 500;
-}
-
-.diaHoy.diaResuelto {
-  color: var(--papel);
-}
-
-.leyenda {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin-top: 12px;
-  color: var(--tenue);
-  font-size: 12px;
-}
-
-.leyenda li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.muestra {
-  width: 13px;
-  height: 13px;
-  border: 1.5px solid var(--tinta);
-}
-
-.muestra.diaAtrasado {
-  border-color: var(--egreso);
-}
-
-.muestra.diaParcial {
-  box-shadow: inset 0 -5px 0 var(--tinta);
-}
-
 /* Listas */
 
 .lista {
@@ -329,32 +113,33 @@
 }
 
 .fila {
+  composes: sube from "./aparicion.module.css";
   display: grid;
-  grid-template-columns: 4.6em minmax(0, 1fr) auto;
-  column-gap: 10px;
-  align-items: baseline;
-  padding: 9px 0 8px;
-  border-bottom: 1px dotted var(--regla);
-}
-
-.filaFecha {
-  color: var(--tenue);
-  font-size: 13px;
-  white-space: nowrap;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1px 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--regla);
 }
 
 .filaNombre {
+  font-size: 16px;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
+.fila > .cifra {
+  font-size: 16px;
+}
+
 .filaDetalle {
-  grid-column: 2 / -1;
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 12px;
+  align-items: center;
+  gap: 0 12px;
   color: var(--tenue);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .enLinea {
@@ -362,207 +147,146 @@
 }
 
 .plegable {
-  margin-top: 16px;
+  margin-top: 6px;
 }
 
 .plegable > summary {
   cursor: pointer;
-  color: var(--tenue);
-  font-size: 13px;
-  padding: 6px 0;
+  padding: 12px 0;
+  font-weight: 500;
 }
 
-/* Botones y formularios */
+/* Botones */
+
+.boton,
+.botonBorde,
+.botonPeligro {
+  min-height: 44px;
+  padding: 8px 18px;
+  background: var(--tinta);
+  border: 1.5px solid var(--tinta);
+  border-radius: 0;
+  color: var(--papel);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.botonBorde {
+  min-height: 38px;
+  padding: 5px 13px;
+  background: none;
+  color: var(--tinta);
+  font-size: 14px;
+}
+
+.botonBorde:hover {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.botonPeligro {
+  min-height: 38px;
+  padding: 5px 13px;
+  background: none;
+  border-color: var(--egreso);
+  color: var(--egreso);
+  font-size: 14px;
+}
 
 .botonTexto {
+  display: inline-block;
+  padding: 10px 0;
   background: none;
   border: 0;
-  cursor: pointer;
   color: var(--tinta);
-  font-size: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  list-style: none;
   text-decoration: underline;
   text-underline-offset: 3px;
-  padding: 6px 0;
-  list-style: none;
 }
 
 .botonTexto::-webkit-details-marker {
   display: none;
 }
 
-.boton,
-.botonPeligro {
-  background: var(--tinta);
-  color: var(--papel);
-  border: 1.5px solid var(--tinta);
-  cursor: pointer;
-  font-weight: 500;
-  padding: 9px 16px;
-}
-
-.botonPeligro {
-  background: none;
-  color: var(--egreso);
-  border-color: var(--egreso);
-  font-size: 12px;
-  padding: 5px 10px;
-  margin-left: 10px;
-}
-
-.confirmar {
-  display: flex;
-  align-items: baseline;
-}
-
-.confirmar[open] {
-  display: flex;
-}
-
-.revisar {
-  border: 1.5px solid var(--tinta);
-  padding: 16px 14px 6px;
-}
-
-.filaRevisar {
-  padding: 12px 0;
-  border-top: 1px dotted var(--regla);
-}
-
-.filaRevisarCabecera {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.formularioRevisar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.selector {
-  flex: 1 1 200px;
-  min-width: 0;
-  background: var(--papel);
-  border: 1.5px solid var(--tinta);
-  border-radius: 0;
-  padding: 9px 10px;
-}
-
-/* Gasto por categoría */
-
-.totalGasto {
-  font-family: var(--fuente-titulo), serif;
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 6px;
-}
-
-.filaGasto > span:first-child {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.filaGasto {
-  color: var(--tinta);
-  text-decoration: none;
-  min-height: 44px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 5px 12px;
-  padding: 9px 0;
-  border-bottom: 1px dotted var(--regla);
-}
-
-.barra {
-  grid-column: 1 / -1;
-  height: 5px;
-  background: var(--papel-hundido);
-}
-
-.barra > span {
-  display: block;
-  height: 100%;
-  background: var(--tinta);
-}
-
-/* Registro rápido */
-
-.registro {
-  margin-top: -12px;
-}
-
-.registroFormulario {
-  display: flex;
-  gap: 8px;
-}
-
-.registroCampo {
-  flex: 1;
-  min-width: 0;
-  background: var(--papel);
-  border: 1.5px solid var(--tinta);
-  border-radius: 0;
-  padding: 11px 12px;
-  font-size: 16px;
-}
-
-.registroCampo::placeholder {
-  color: var(--regla);
-}
-
 .boton:disabled {
-  cursor: wait;
-  background: var(--tenue);
-  border-color: var(--tenue);
+  background: none;
+  border-color: var(--regla);
+  color: var(--tenue);
+  cursor: default;
 }
 
+.boton[aria-busy="true"],
 .botonTexto:disabled,
+.botonBorde:disabled,
 .botonPeligro:disabled,
-.opcionTema:disabled {
+.opcion:disabled {
   cursor: wait;
   opacity: 0.6;
 }
 
-.mensajeOk,
-.mensajeError {
-  font-size: 13px;
-  margin-top: 6px;
-  color: var(--tenue);
+/* Pide un segundo toque antes de borrar */
+.confirmar[open] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.mensajeOk:empty,
-.mensajeError:empty {
-  display: none;
+/* Opciones que se excluyen entre sí: tipo de registro, tema, rango */
+
+.opciones {
+  display: inline-flex;
+  border: 1.5px solid var(--tinta);
+  justify-self: start;
 }
 
-.mensajeError {
-  color: var(--egreso);
+.titulo + .opciones {
+  margin-top: 12px;
 }
 
-/* Edición de un movimiento */
-
-.desplegable > summary {
-  display: inline;
+.opcion {
+  min-height: 42px;
+  padding: 6px 14px;
+  background: none;
+  border: 0;
+  color: var(--tinta);
+  cursor: pointer;
+  font-weight: 500;
+  line-height: 30px;
+  text-decoration: none;
 }
 
-.desplegable[open] {
-  flex-basis: 100%;
+.opcion + .opcion {
+  border-left: 1.5px solid var(--tinta);
+}
+
+.opcion:is([aria-checked="true"], [aria-pressed="true"], [aria-current="page"]) {
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 600;
+}
+
+/* Formularios */
+
+.selector {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 10px;
+  background: var(--papel);
+  border: 1.5px solid var(--tinta);
+  border-radius: 0;
+  font-size: 16px;
 }
 
 .formularioEdicion {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 10px 12px;
-  margin: 6px 0 10px;
-  padding: 12px;
-  border: 1px solid var(--tinta);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 4px 0 12px;
   color: var(--tinta);
-  font-size: 13px;
 }
 
 .campoEdicion {
@@ -573,7 +297,7 @@
 
 .campoEdicion label {
   color: var(--tenue);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .campoAncho,
@@ -584,102 +308,42 @@
 .pieEdicion {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
+  align-items: center;
+  gap: 6px 14px;
 }
 
-/* Escritorio: ambas columnas comparten el desplazamiento de la página. */
-
-@media (min-width: 900px) {
-  .panel {
-    grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
-    column-gap: 56px;
-    padding-top: 28px;
-  }
-
-  .cabecera,
-  .registro {
-    grid-column: 1 / -1;
-  }
-
-}
-
-/* Tipo de registro y confirmación de previstos */
-
-.tiposRegistro {
-  display: inline-flex;
-  border: 1px solid var(--tinta);
-  margin-bottom: 8px;
-}
-
-.tiposRegistro > .opcionTema {
-  padding: 6px 12px;
-  font-size: 13px;
-}
-
-.tiposRegistro > .opcionTema[aria-checked="true"] {
-  background: var(--tinta);
-  color: var(--papel);
-}
-
-.formularioConfirmar {
+.registroFormulario {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 10px 12px;
-  margin: 6px 0 10px;
-  padding: 12px;
-  border: 1px solid var(--tinta);
-  color: var(--tinta);
-  font-size: 13px;
+  gap: 14px;
 }
 
-.cabeceraSeccion {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
+.registroCampo {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--tinta);
+  border-radius: 0;
+  font: 600 26px/1.2 var(--fuente-titulo), serif;
 }
 
-.atajosPendientes {
+.registroCampo::placeholder,
+.selector::placeholder {
+  color: var(--tenue);
+}
+
+.mensajeOk,
+.mensajeError {
+  color: var(--tenue);
+  font-size: 15px;
+}
+
+.mensajeOk:empty,
+.mensajeError:empty {
   display: none;
 }
 
-@media (max-width: 899px) {
-  .atajosPendientes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    margin-top: -24px;
-    border-bottom: 1px solid var(--regla);
-  }
-
-  .atajosPendientes a {
-    color: var(--tinta);
-    padding: 12px 0;
-    text-underline-offset: 3px;
-  }
-
-  .tiposRegistro > .opcionTema {
-    min-height: 44px;
-  }
-}
-
-button.dia {
-  width: 100%;
-  cursor: pointer;
-  background-color: transparent;
-}
-
-button.diaResuelto {
-  background-color: var(--tinta);
-}
-
-.dia[aria-pressed="true"] {
-  text-decoration: underline double;
-  text-underline-offset: 3px;
-}
-
-.dia:focus-visible {
-  outline: 3px dashed var(--tinta);
-  outline-offset: 0;
+.mensajeError {
+  color: var(--egreso);
 }

@@ -1,0 +1,59 @@
+/* El contenido entra a medida que haces scroll. Lo mueve el propio scroll
+   (animation-timeline: view), sin JavaScript: donde el navegador no lo soporta,
+   o si pediste menos movimiento, todo se ve completo desde el inicio.
+   Se usa con `composes` desde los módulos de cada pantalla. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Los finales van en px, no en %: así una fila alta no tarda más en leerse,
+       y son menores que el margen inferior para que la última llegue a completarse. */
+    .sube,
+    .traza,
+    .crece {
+      animation: subir linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 90px;
+    }
+
+    /* En el celular el menú flotante tapa el borde inferior: se cuenta desde encima. */
+    @media (max-width: 899px) {
+      .sube,
+      .traza,
+      .crece {
+        animation-timeline: view(block auto 56px);
+      }
+    }
+
+    .traza {
+      animation-name: trazar;
+      animation-range: entry 0px entry 110px;
+    }
+
+    .crece {
+      animation-name: crecer;
+      animation-range: entry 0px entry 110px;
+    }
+  }
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+
+/* Termina por fuera del borde para no recortar el contorno de foco. */
+@keyframes trazar {
+  from {
+    clip-path: inset(-6px 100% -6px -6px);
+  }
+  to {
+    clip-path: inset(-6px);
+  }
+}
+
+@keyframes crecer {
+  from {
+    scale: 0 1;
+  }
+}

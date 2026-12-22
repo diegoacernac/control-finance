@@ -1,103 +1,58 @@
-import Link from "next/link";
 import { connection } from "next/server";
 import { exigirPropietario } from "@/lib/auth/propietario.ts";
-import { fechaLarga, nombreDelMes } from "@/lib/fechas/formato.ts";
-import { fechaEnLima, finDeMes, sumarDias } from "@/lib/fechas/lima.ts";
+import { nombreDelMes } from "@/lib/fechas/formato.ts";
+import { fechaEnLima, finDeMes, inicioDeMes } from "@/lib/fechas/lima.ts";
 import { agruparPrevistos } from "@/lib/panel/agrupar-previstos.ts";
-import { construirCalendario } from "@/lib/panel/calendario.ts";
 import { cargarPanel } from "@/lib/panel/cargar-panel.ts";
+import { categoriasFrecuentes } from "@/lib/panel/categorias-frecuentes.ts";
+import { describirCobros } from "@/lib/panel/describir-cobros.ts";
 import { calcularGastoDelMes } from "@/lib/panel/gasto-por-categoria.ts";
-import { calcularProyeccion, estaAbierto } from "@/lib/panel/proyeccion.ts";
-import { leerTema } from "@/lib/tema.ts";
-import { CalendarioMes } from "./_componentes/CalendarioMes.tsx";
+import { estaAbierto } from "@/lib/panel/proyeccion.ts";
+import { calcularEscenarios, esCobroAtrasado } from "@/lib/panel/saldo-por-dia.ts";
+import type { OpcionCategoria } from "@/lib/panel/tipos.ts";
+import { CartelHoy } from "./_componentes/CartelHoy.tsx";
 import { GastoPorCategoria } from "./_componentes/GastoPorCategoria.tsx";
+import { Pendientes } from "./_componentes/Pendientes.tsx";
 import { PorRevisar } from "./_componentes/PorRevisar.tsx";
-import { PrevistosDelMes } from "./_componentes/PrevistosDelMes.tsx";
-import { RegistroRapido } from "./_componentes/RegistroRapido.tsx";
-import { ResumenMes } from "./_componentes/ResumenMes.tsx";
-import { SelectorTema } from "./_componentes/SelectorTema.tsx";
-import { UltimosMovimientos } from "./_componentes/UltimosMovimientos.tsx";
-import { cerrarSesion } from "./ingresar/acciones.ts";
-import estilos from "./panel.module.css";
-import { BotonEnviar } from "./_componentes/BotonEnviar.tsx";
+import panel from "./panel.module.css";
 
-export default async function PaginaPanel() {
+export default async function PaginaHoy() {
   await connection();
   await exigirPropietario();
 
   // "Hoy" cambia en cada visita: se calcula al momento del pedido, nunca de antemano.
   const hoy = fechaEnLima(new Date());
   const fin = finDeMes(hoy);
-  const finSemana = sumarDias(hoy, 7);
-  const limiteAgenda = finSemana > fin ? finSemana : fin;
-  const datos = await cargarPanel(hoy);
-  const saldoTotal = datos.saldos.reduce((suma, cuenta) => suma + cuenta.saldoCentimos, 0);
-  const previstosAbiertos = datos.previstos.filter(estaAbierto);
+  const { saldos, previstos, movimientosDelMes, porRevisar, categorias } = await cargarPanel(hoy);
 
-  const grupos = agruparPrevistos(datos.previstos, hoy, fin);
-  const vencenHoy = grupos.proximos.filter((p) => p.fechaEsperada === hoy);
+  const saldoCentimos = saldos.reduce((suma, cuenta) => suma + cuenta.saldoCentimos, 0);
+  const cobrosAtrasados = previstos.filter((p) => esCobroAtrasado(p, hoy));
+  const grupos = agruparPrevistos(previstos, hoy, fin);
+  const delTipo = (tipo: OpcionCategoria["tipo"]) => categorias.filter((c) => c.tipo === tipo);
 
   return (
-    <main className={estilos.panel}>
-      <header className={estilos.cabecera}>
-        <div>
-          <h1 className={estilos.marca}>Finanzas</h1>
-          <p className={estilos.fechaHoy}>{fechaLarga(hoy)}</p>
-        </div>
-        <div className={estilos.acciones}>
-          <Link href="/movimientos" className={estilos.botonTexto}>Movimientos</Link>
-          <Link href="/planificar" className={estilos.botonTexto}>
-            Planificar
-          </Link>
-          <SelectorTema actual={await leerTema()} />
-          <form action={cerrarSesion}>
-            <BotonEnviar className={estilos.botonTexto} textoEnviando="Saliendo…">
-              Salir
-            </BotonEnviar>
-          </form>
-        </div>
-      </header>
+    <main className={panel.pagina}>
+      <CartelHoy
+        key={hoy}
+        mes={nombreDelMes(hoy)}
+        cuentas={saldos}
+        cobrosAtrasados={cobrosAtrasados.length > 0 ? describirCobros(cobrosAtrasados) : null}
+        {...calcularEscenarios({ saldoCentimos, previstos, hoy, finDeMes: fin })}
+      />
 
-      <RegistroRapido hoy={hoy} />
-
-      <div className={estilos.columna}>
-        <ResumenMes
-          mes={nombreDelMes(hoy)}
-          proyeccion={calcularProyeccion(saldoTotal, datos.previstos, fin)}
-          saldos={datos.saldos}
-        />
-        {(datos.porRevisar.length > 0 || grupos.atrasados.length > 0 || vencenHoy.length > 0) && (
-          <nav aria-label="Pendientes" className={estilos.atajosPendientes}>
-            {datos.porRevisar.length > 0 && <a href="#titulo-revisar">{datos.porRevisar.length} por revisar</a>}
-            {grupos.atrasados.length > 0 && (
-              <a href={`#previsto-${grupos.atrasados[0].id}`}>{grupos.atrasados.length} con atraso</a>
-            )}
-            {vencenHoy.length > 0 && (
-              <a href={`#previsto-${vencenHoy[0].id}`}>Vence hoy ({vencenHoy.length})</a>
-            )}
-          </nav>
-        )}
-        <CalendarioMes
-          key={hoy}
-          calendario={construirCalendario(datos.previstos, hoy)}
-          hoy={hoy}
-          previstos={datos.previstos.filter((p) => p.estado !== "omitido" && p.fechaEsperada && p.fechaEsperada <= limiteAgenda)}
-        />
-      </div>
-
-      <div className={estilos.columna}>
+      <div className={panel.contenido}>
         <PorRevisar
-          movimientos={datos.porRevisar}
-          previstosAbiertos={previstosAbiertos}
-          categorias={datos.categorias}
+          movimientos={porRevisar}
+          previstosAbiertos={previstos.filter(estaAbierto)}
+          categorias={categorias}
+          frecuentes={[
+            ...categoriasFrecuentes(movimientosDelMes, delTipo("egreso")),
+            ...categoriasFrecuentes(movimientosDelMes, delTipo("ingreso")),
+          ]}
         />
-        <PrevistosDelMes grupos={grupos} hoy={hoy} />
-        <GastoPorCategoria mes={hoy.slice(0, 7)} gasto={calcularGastoDelMes(datos.movimientosDelMes)} />
-        <UltimosMovimientos
-          movimientos={datos.ultimosMovimientos}
-          previstosAbiertos={previstosAbiertos}
-          categorias={datos.categorias}
-        />
+        <Pendientes tipo="ingreso" grupos={grupos} hoy={hoy} />
+        <Pendientes tipo="egreso" grupos={grupos} hoy={hoy} />
+        <GastoPorCategoria gasto={calcularGastoDelMes(movimientosDelMes)} inicioDelMes={inicioDeMes(hoy)} />
       </div>
     </main>
   );

@@ -3,6 +3,7 @@ import { finDeMes, inicioDeMes, sumarDias } from "../fechas/lima.ts";
 import type { EstadoPrevisto } from "../movimientos/registrar-movimiento-manual.ts";
 import type { Moneda, TipoMovimiento } from "../movimientos/tipos.ts";
 import { crearClienteServidor } from "../supabase/cliente-servidor.ts";
+import { DIAS_DE_LA_TIRA } from "./saldo-por-dia.ts";
 import type { MovimientoPanel, OpcionCategoria, PrevistoPanel, SaldoCuenta } from "./tipos.ts";
 
 export type DatosPanel = {
@@ -10,7 +11,6 @@ export type DatosPanel = {
   previstos: PrevistoPanel[];
   movimientosDelMes: MovimientoPanel[];
   porRevisar: MovimientoPanel[];
-  ultimosMovimientos: MovimientoPanel[];
   categorias: OpcionCategoria[];
 };
 
@@ -52,19 +52,17 @@ const COLUMNAS_PREVISTO =
   "id, fijo_id, nombre, tipo, categoria_nombre, persona, fecha_esperada, numero_cuota, cuotas_total, estado, monto_esperado_centimos, pagado_centimos, prestado_centimos";
 const COLUMNAS_MOVIMIENTO =
   "id, tipo, monto_centimos, moneda, fecha, descripcion, categoria_nombre, categoria_raiz, previsto_nombre, cuenta_como_gasto, con_correo";
-const CANTIDAD_ULTIMOS_MOVIMIENTOS = 10;
 
 export async function cargarPanel(hoy: string): Promise<DatosPanel> {
   const supabase = crearClienteServidor();
   const inicio = inicioDeMes(hoy);
   const fin = finDeMes(hoy);
 
-  // La agenda puede cubrir los primeros días del mes siguiente.
-  const finSemana = sumarDias(hoy, 7);
-  const { error: errorGeneracion } = await supabase.rpc("asegurar_previstos", { p_hasta: finSemana > fin ? finSemana : fin });
+  // La tira de días siempre pasa del fin de mes: hay que generar hasta ahí.
+  const { error: errorGeneracion } = await supabase.rpc("asegurar_previstos", { p_hasta: sumarDias(hoy, DIAS_DE_LA_TIRA) });
   if (errorGeneracion) throw errorDeCarga("los previstos", errorGeneracion);
 
-  const [saldos, previstos, delMes, porRevisar, ultimos, categorias] = await Promise.all([
+  const [saldos, previstos, delMes, porRevisar, categorias] = await Promise.all([
     supabase.from("saldos_cuentas").select("id, nombre, saldo_centimos").order("id").overrideTypes<FilaSaldo[], { merge: false }>(),
     // Todo lo abierto, venga de cuando venga, más lo ya resuelto de este mes.
     supabase
@@ -85,12 +83,6 @@ export async function cargarPanel(hoy: string): Promise<DatosPanel> {
       .order("creado_en", { ascending: false })
       .overrideTypes<FilaMovimiento[], { merge: false }>(),
     supabase
-      .from("movimientos_con_categoria")
-      .select(COLUMNAS_MOVIMIENTO)
-      .order("creado_en", { ascending: false })
-      .limit(CANTIDAD_ULTIMOS_MOVIMIENTOS)
-      .overrideTypes<FilaMovimiento[], { merge: false }>(),
-    supabase
       .from("categorias_con_nombre")
       .select("id, tipo, nombre_completo")
       .order("nombre_completo")
@@ -101,7 +93,6 @@ export async function cargarPanel(hoy: string): Promise<DatosPanel> {
   if (previstos.error) throw errorDeCarga("los previstos", previstos.error);
   if (delMes.error) throw errorDeCarga("los movimientos del mes", delMes.error);
   if (porRevisar.error) throw errorDeCarga("los movimientos por revisar", porRevisar.error);
-  if (ultimos.error) throw errorDeCarga("los últimos movimientos", ultimos.error);
   if (categorias.error) throw errorDeCarga("las categorías", categorias.error);
 
   return {
@@ -109,7 +100,6 @@ export async function cargarPanel(hoy: string): Promise<DatosPanel> {
     previstos: previstos.data.map(aPrevisto),
     movimientosDelMes: delMes.data.map(aMovimiento),
     porRevisar: porRevisar.data.map(aMovimiento),
-    ultimosMovimientos: ultimos.data.map(aMovimiento),
     categorias: categorias.data.map((f) => ({ id: f.id, tipo: f.tipo, nombre: f.nombre_completo })),
   };
 }

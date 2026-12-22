@@ -7,7 +7,6 @@ import type { RangoPlan } from "@/lib/planificar/rango.ts";
 import type { FiltroTipo, PrevistoPlan } from "@/lib/planificar/tipos.ts";
 import { omitirPrevisto, reabrirPrevisto } from "../../acciones.ts";
 import estilosPanel from "../../panel.module.css";
-import estilos from "../planificar.module.css";
 import { BotonEnviar } from "../../_componentes/BotonEnviar.tsx";
 
 const TITULO: Record<FiltroTipo, string> = {
@@ -21,7 +20,7 @@ const TITULO: Record<FiltroTipo, string> = {
 export function ListaDelRango({ grupos, rango }: { grupos: GrupoDelMes[]; rango: RangoPlan }) {
   return (
     <section aria-labelledby="titulo-lista">
-      <h2 id="titulo-lista" className={estilos.titulo}>
+      <h2 id="titulo-lista" className={estilosPanel.titulo}>
         {TITULO[rango.tipo]}
       </h2>
       <SelectorTipo rango={rango} />
@@ -31,8 +30,8 @@ export function ListaDelRango({ grupos, rango }: { grupos: GrupoDelMes[]; rango:
       {grupos.map((grupo) => (
         <div key={grupo.mes}>
           <h3 className={estilosPanel.subtitulo}>
-            {nombreDelMes(grupo.mes)}
-            <span className={estilos.totalesGrupo}>{totalesDelGrupo(grupo.previstos)}</span>
+            <span className={estilosPanel.fecha}>{nombreDelMes(grupo.mes)}</span>
+            <span className={estilosPanel.cifra}>{totalesDelGrupo(grupo.previstos)}</span>
           </h3>
           <ul className={estilosPanel.lista}>
             {grupo.previstos.map((previsto) => (
@@ -52,15 +51,14 @@ function FilaPlan({ previsto }: { previsto: PrevistoPlan }) {
 
   return (
     <li className={estilosPanel.fila}>
-      <span className={estilosPanel.filaFecha}>{diaYMes(previsto.fechaEsperada!)}</span>
-      <span className={omitido ? estilosPanel.tachado : estilosPanel.filaNombre}>
+      <span className={`${estilosPanel.filaNombre} ${omitido ? estilosPanel.tachado : ""}`}>
         {previsto.nombre}
         {previsto.persona && previsto.persona !== previsto.nombre ? ` · ${previsto.persona}` : ""}
       </span>
       <span className={`${estilosPanel.cifra} ${claseMonto}`}>{formatearConSigno(previsto.tipo, centimos)}</span>
 
       <div className={estilosPanel.filaDetalle}>
-        {detalles(previsto).join(" · ")}
+        {[diaYMes(previsto.fechaEsperada!), ...detalles(previsto)].join(" · ")}
         <form action={(omitido ? reabrirPrevisto : omitirPrevisto).bind(null, previsto.id)} className={estilosPanel.enLinea}>
           <BotonEnviar className={estilosPanel.botonTexto} textoEnviando={omitido ? "Reabriendo…" : "Omitiendo…"}>
             {omitido ? "Reabrir" : "Omitir"}

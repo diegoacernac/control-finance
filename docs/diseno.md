@@ -58,11 +58,15 @@ Registrar un movimiento debe costar una frase. El texto se convierte en monto, m
 ## Web
 - Login por enlace al correo (Supabase Auth, PKCE). `proxy.ts` renueva la sesión; cada página y cada acción llama a `exigirPropietario`, que solo acepta el correo de `CORREO_PROPIETARIO`.
 - La base sigue cerrada a `anon`/`authenticated`: la web lee y escribe desde el servidor con la clave secreta, después de verificar la sesión. No hay Supabase en el navegador.
-- "Cierras el mes con" = saldo de las cuentas + restante de previstos abiertos de ingreso − restante de los de egreso, con fecha hasta fin de mes (incluye atrasados; excluye sin fecha y posteriores).
-- Calendario: un día con algo abierto manda sobre lo resuelto; los omitidos no pintan.
-- Estilo: papel y tinta, Fraunces para títulos y cifras grandes, IBM Plex Mono para datos, bordes rectos. Modo nocturno automático. Tokens en `app/globals.css`.
-- Registro desde la web con el mismo parser que el atajo. Edición de monto, fecha, descripción y destino de los últimos 10 movimientos; la función `editar_movimiento` recalcula el previsto anterior y el nuevo. Tipo y moneda no se editan (se elimina y se vuelve a registrar).
-- Pendiente: editar fijos y reglas, historial con filtros (y editar movimientos más antiguos), actualizar saldo base, crear regla al corregir.
+- "Quedas en" = saldo de las cuentas + restante de previstos abiertos de ingreso − restante de los de egreso, con fecha hasta fin de mes (incluye atrasados; excluye sin fecha y posteriores).
+- Tira de días (`lib/panel/saldo-por-dia.ts`): 42 días desde hoy. Hoy es el saldo real; lo atrasado y lo que vence hoy se aplica desde mañana. No descuenta gasto variable (eso lo hace Plan), así que el último día del mes coincide con "Quedas en".
+- "Si llegan / Si no llegan": aparece solo con cobros atrasados y los quita de la cuenta. Hoy y Plan reciben los dos escenarios ya calculados del servidor.
+- Por revisar: agrupa por persona o comercio quitando "Plin a / Yape a". Se marcan varios del mismo tipo y se guardan en una categoría con un solo `UPDATE`. Un previsto se asigna de a uno, con `resolver_movimiento`. Deshacer solo existe para categorías.
+- Estilo: un cartel de color con la cifra protagonista y, debajo, la hoja con las listas. Fraunces para títulos y cifras grandes, IBM Plex Sans para texto, IBM Plex Mono solo para montos, bordes rectos. Un solo tono (`--h`) tiñe toda la app según `data-estado`: ámbar si esperas cobros atrasados, rojo si no alcanza, verde si estás bien. Claro y oscuro con `light-dark()`. Tokens en `app/globals.css`.
+- Aparición al hacer scroll (`app/aparicion.module.css`): solo CSS, ligada al scroll; las filas suben, los títulos se trazan y las franjas crecen desde su eje. Sin soporte del navegador o con "reducir movimiento", todo se ve completo.
+- Menú en el layout: barra en escritorio, cápsula flotante en el celular. Incluye "Anotar", por eso las acciones revalidan el layout completo.
+- Registro desde la web con el mismo parser que el atajo. Edición de monto, fecha, descripción y destino de cualquier movimiento desde Historial; la función `editar_movimiento` recalcula el previsto anterior y el nuevo. Tipo y moneda no se editan (se elimina y se vuelve a registrar).
+- Pendiente: editar y pausar fijos, editar reglas, préstamos recibidos, actualizar saldo base, crear regla al corregir.
 
 ## Fases
 1. **Base** (hecha): esquema, parser, reglas, `POST /api/movimientos` con token, atajo de iOS.

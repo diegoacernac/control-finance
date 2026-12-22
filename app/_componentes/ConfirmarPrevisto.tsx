@@ -14,7 +14,7 @@ export function ConfirmarPrevisto({ previstoId, restanteCentimos, hoy, esCobro }
   const prefijo = useId();
 
   return (
-    <form action={accion} className={estilos.formularioConfirmar}>
+    <form action={accion} className={estilos.formularioEdicion}>
       <div className={estilos.campoEdicion}>
         <label htmlFor={`${prefijo}-monto`}>{esCobro ? "Recibiste (S/)" : "Pagaste (S/)"}</label>
         <input

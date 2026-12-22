@@ -1,52 +1,58 @@
+/* Todo el color sale de un solo tono (--h). Cada pantalla dice en qué estado
+   está tu plata con data-estado y la app entera se tiñe: ámbar si esperas
+   cobros atrasados, rojo si no alcanza, verde si estás bien. Sin estado
+   (cargando, historial) el cartel queda neutro. */
 :root {
-  --papel: #f4efe6;
-  --papel-hundido: #e9e1d2;
-  --tinta: #1f1b16;
-  --tenue: #6b6257;
-  --regla: #a39a8c;
-  --egreso: #a83f28;
-  --ingreso: #2a6348;
-  --bloque-fondo: #1f1b16;
-  --bloque-texto: #f4efe6;
-  --bloque-tenue: #b9af9f;
-  --bloque-ingreso: #9fd3b5;
-  --bloque-egreso: #eda58e;
+  --h: 82;
+  --cartel-luz: 0.93;
+  --cartel-croma: 0.025;
+  color-scheme: light dark;
+
+  --cartel: light-dark(oklch(var(--cartel-luz) var(--cartel-croma) var(--h)), oklch(0.36 calc(var(--cartel-croma) * 0.52) var(--h)));
+  --cartel-tinta: light-dark(oklch(0.21 0.035 var(--h)), oklch(0.96 0.03 var(--h)));
+  --cartel-tenue: light-dark(oklch(0.33 0.05 var(--h)), oklch(0.86 0.035 var(--h)));
+  --cartel-regla: light-dark(oklch(0.21 0.035 var(--h) / 0.28), oklch(0.96 0.03 var(--h) / 0.28));
+
+  --papel: light-dark(oklch(0.985 0.008 var(--h)), oklch(0.18 0.012 var(--h)));
+  --papel-hundido: light-dark(oklch(0.945 0.02 var(--h)), oklch(0.245 0.018 var(--h)));
+  --tinta: light-dark(oklch(0.22 0.02 var(--h)), oklch(0.94 0.012 var(--h)));
+  --tenue: light-dark(oklch(0.48 0.025 var(--h)), oklch(0.73 0.022 var(--h)));
+  --regla: light-dark(oklch(0.87 0.02 var(--h)), oklch(0.34 0.02 var(--h)));
+  --ingreso: light-dark(oklch(0.44 0.1 155), oklch(0.8 0.11 155));
+  --egreso: light-dark(oklch(0.49 0.15 28), oklch(0.77 0.12 30));
+
+  --margen: 20px;
 }
 
-/* Oscuro: por el sistema cuando el tema es automático, o elegido a mano.
-   CSS no permite compartir el bloque entre ambos selectores, por eso se repite. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="claro"]) {
-    --papel: #171411;
-    --papel-hundido: #211c17;
-    --tinta: #ece4d6;
-    --tenue: #a39a8c;
-    --regla: #5a5248;
-    --egreso: #e58a6f;
-    --ingreso: #86c7a2;
-    --bloque-fondo: #2a241d;
-    --bloque-texto: #f4efe6;
-    --bloque-tenue: #b9af9f;
-    color-scheme: dark;
-  }
+:root:has([data-estado="espera"]) {
+  --cartel-luz: 0.83;
+  --cartel-croma: 0.145;
 }
 
-:root[data-tema="oscuro"] {
-  --papel: #171411;
-  --papel-hundido: #211c17;
-  --tinta: #ece4d6;
-  --tenue: #a39a8c;
-  --regla: #5a5248;
-  --egreso: #e58a6f;
-  --ingreso: #86c7a2;
-  --bloque-fondo: #2a241d;
-  --bloque-texto: #f4efe6;
-  --bloque-tenue: #b9af9f;
-  color-scheme: dark;
+:root:has([data-estado="bien"]) {
+  --h: 155;
+  --cartel-luz: 0.82;
+  --cartel-croma: 0.125;
+}
+
+:root:has([data-estado="rojo"]) {
+  --h: 30;
+  --cartel-luz: 0.76;
+  --cartel-croma: 0.135;
 }
 
 :root[data-tema="claro"] {
   color-scheme: light;
+}
+
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --margen: max(40px, calc((100vw - 1180px) / 2));
+  }
 }
 
 * {
@@ -59,13 +65,19 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* El fondo de la página es el del cartel: así también se tiñen la barra del
+   navegador y el rebote al hacer scroll. El contenido va sobre .hoja. */
 body {
-  background: var(--papel);
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--cartel);
   color: var(--tinta);
-  font-family: var(--fuente-datos), ui-monospace, monospace;
-  font-size: 14px;
-  line-height: 1.5;
+  font-family: var(--fuente-texto), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.5s;
 }
 
 button,
@@ -76,6 +88,16 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid var(--tinta);
+  outline: 3px solid currentColor;
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

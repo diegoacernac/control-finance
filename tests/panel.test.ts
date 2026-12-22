@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { agruparPrevistos } from "../lib/panel/agrupar-previstos.ts";
-import { construirCalendario } from "../lib/panel/calendario.ts";
 import { calcularGastoDelMes } from "../lib/panel/gasto-por-categoria.ts";
 import { calcularProyeccion } from "../lib/panel/proyeccion.ts";
 import type { MovimientoPanel, PrevistoPanel } from "../lib/panel/tipos.ts";
@@ -103,42 +102,6 @@ describe("agruparPrevistos", () => {
 
   it("resueltos del mes incluyen confirmados y omitidos", () => {
     assert.deepEqual(nombres(grupos.resueltos), ["Ripley", "Prime", "Junta"]);
-  });
-});
-
-describe("construirCalendario", () => {
-  const calendario = construirCalendario(TODOS, HOY);
-  const estado = (dia: number) => calendario.dias[dia - 1].estado;
-
-  it("noviembre 2026: 30 días y empieza en domingo (6 espacios con lunes primero)", () => {
-    assert.equal(calendario.dias.length, 30);
-    assert.equal(calendario.espaciosIniciales, 6);
-  });
-
-  it("marca hoy", () => {
-    assert.deepEqual(calendario.dias.filter((d) => d.esHoy).map((d) => d.dia), [11]);
-  });
-
-  it("estados por día", () => {
-    assert.equal(estado(1), "atrasado");
-    assert.equal(estado(3), "resuelto");
-    assert.equal(estado(5), "atrasado");
-    assert.equal(estado(17), "pendiente");
-    assert.equal(estado(20), "sin-pagos");
-  });
-
-  it("un día con algo pagado y algo pendiente sigue pendiente", () => {
-    assert.equal(estado(14), "pendiente");
-  });
-
-  it("el omitido no cuenta: el 15 solo muestra el pozo", () => {
-    assert.equal(estado(15), "pendiente");
-    assert.deepEqual(calendario.dias[14].nombres, ["Pozo junta"]);
-  });
-
-  it("un parcial de hoy en adelante se marca parcial", () => {
-    const parcialFuturo = previsto({ nombre: "Padre", tipo: "ingreso", fechaEsperada: "2026-11-30", estado: "parcial" });
-    assert.equal(construirCalendario([parcialFuturo], HOY).dias[29].estado, "parcial");
   });
 });
 

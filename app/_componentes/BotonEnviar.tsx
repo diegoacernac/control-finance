@@ -13,7 +13,7 @@ type Props = {
 };
 
 // Para los formularios con acción de servidor que no usan useActionState
-// (Omitir, Eliminar, Guardar en Por revisar...): muestra que algo está pasando
+// (Omitir, Eliminar, Salir...): muestra que algo está pasando
 // y evita el doble envío por tocar dos veces.
 export function BotonEnviar({ children, className, textoEnviando, formAction, ...resto }: Props) {
   const { pending } = useFormStatus();

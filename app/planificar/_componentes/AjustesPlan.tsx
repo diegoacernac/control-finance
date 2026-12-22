@@ -21,7 +21,7 @@ export function AjustesPlan({ ahorroMensual, gastoVariableMensualCentimos, gasto
 
   return (
     <section aria-labelledby="titulo-ajustes">
-      <h2 id="titulo-ajustes" className={estilos.titulo}>
+      <h2 id="titulo-ajustes" className={estilosPanel.titulo}>
         Supuestos
       </h2>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { fechaEnLima } from "@/lib/fechas/lima.ts";
 import { LARGO_MAXIMO_TEXTO } from "@/lib/movimientos/limites.ts";
 import { registrarDesdeWeb } from "../acciones.ts";
 import estilos from "../panel.module.css";
@@ -19,16 +20,12 @@ const EJEMPLO: Record<Exclude<TipoRegistro, "prestamo">, string> = {
   cobro: "mi madre me pagó 15",
 };
 
-export function RegistroRapido({ hoy }: { hoy: string }) {
+export function RegistroRapido() {
   const [tipo, setTipo] = useState<TipoRegistro>("pago");
 
   return (
-    <section aria-labelledby="titulo-registro" className={estilos.registro}>
-      <h2 id="titulo-registro" className={estilos.soloLectores}>
-        Registrar un movimiento
-      </h2>
-
-      <div role="radiogroup" aria-label="Tipo de movimiento" className={estilos.tiposRegistro}>
+    <>
+      <div role="radiogroup" aria-label="Tipo de movimiento" className={estilos.opciones}>
         {OPCIONES.map((opcion) => (
           <button
             key={opcion.valor}
@@ -36,15 +33,15 @@ export function RegistroRapido({ hoy }: { hoy: string }) {
             role="radio"
             aria-checked={tipo === opcion.valor}
             onClick={() => setTipo(opcion.valor)}
-            className={estilos.opcionTema}
+            className={estilos.opcion}
           >
             {opcion.etiqueta}
           </button>
         ))}
       </div>
 
-      {tipo === "prestamo" ? <FormularioPrestamo hoy={hoy} /> : <FormularioMovimiento tipo={tipo} />}
-    </section>
+      {tipo === "prestamo" ? <FormularioPrestamo hoy={fechaEnLima(new Date())} /> : <FormularioMovimiento tipo={tipo} />}
+    </>
   );
 }
 

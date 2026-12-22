@@ -14,14 +14,24 @@ type Props = {
   categorias: OpcionCategoria[];
   // Texto de la primera opción (valor vacío). Si es obligatoria, no se puede elegir.
   opcionVacia: { texto: string; obligatoria: boolean };
+  // Para cuando otro control de la pantalla también cambia el valor.
+  control?: { valor: string; alCambiar: (valor: string) => void };
 };
 
-export function SelectorDestino({ id, tipo, moneda, previstosAbiertos, categorias, opcionVacia }: Props) {
+export function SelectorDestino({ id, tipo, moneda, previstosAbiertos, categorias, opcionVacia, control }: Props) {
   // Los fijos están en soles: un movimiento en dólares solo puede ir a categoría.
   const previstos = moneda === "PEN" ? previstosAbiertos.filter((p) => p.tipo === tipo) : [];
 
   return (
-    <select id={id} name="destino" required={opcionVacia.obligatoria} defaultValue="" className={estilos.selector}>
+    <select
+      id={id}
+      name="destino"
+      required={opcionVacia.obligatoria}
+      className={estilos.selector}
+      {...(control
+        ? { value: control.valor, onChange: (evento) => control.alCambiar(evento.target.value) }
+        : { defaultValue: "" })}
+    >
       <option value="" disabled={opcionVacia.obligatoria}>
         {opcionVacia.texto}
       </option>

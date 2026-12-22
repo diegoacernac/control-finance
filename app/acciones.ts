@@ -27,7 +27,7 @@ export async function registrarDesdeWeb(_anterior: ResultadoAccion, formulario: 
   const resultado = await registrarMovimientoManual(texto, tipoElegido.tipo);
   if (!resultado.ok) return { ok: false, mensaje: resultado.error };
 
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return { ok: true, mensaje: mensajeDeConfirmacion(resultado.movimiento) };
 }
 
@@ -65,8 +65,7 @@ export async function editarMovimiento(
   });
   if (error) return { ok: false, mensaje: `No se pudo guardar: ${error.message}` };
 
-  revalidatePath("/");
-  revalidatePath("/movimientos");
+  revalidatePath("/", "layout");
   return { ok: true, mensaje: "Cambios guardados." };
 }
 
@@ -90,7 +89,7 @@ export async function confirmarPrevisto(
   });
   if (error) return { ok: false, mensaje: `No se pudo confirmar: ${error.message}` };
 
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return { ok: true, mensaje: "Confirmado." };
 }
 
@@ -100,17 +99,6 @@ export async function omitirPrevisto(previstoId: number): Promise<void> {
 
 export async function reabrirPrevisto(previstoId: number): Promise<void> {
   await ejecutar("cambiar_omision_previsto", { p_previsto_id: idValido(previstoId), p_omitir: false });
-}
-
-export async function resolverMovimiento(movimientoId: number, formulario: FormData): Promise<void> {
-  const destino = parsearDestino(String(formulario.get("destino") ?? ""));
-  if (!destino) throw new Error("Elige a qué corresponde el movimiento");
-
-  await ejecutar("resolver_movimiento", {
-    p_movimiento_id: idValido(movimientoId),
-    p_categoria_id: destino.categoriaId,
-    p_previsto_id: destino.previstoId,
-  });
 }
 
 export async function eliminarMovimiento(movimientoId: number): Promise<void> {
@@ -123,7 +111,6 @@ async function ejecutar(funcion: string, parametros: Record<string, number | boo
   const { error } = await crearClienteServidor().rpc(funcion, parametros);
   if (error) throw new Error(`No se pudo completar la acción: ${error.message}`);
 
-  // Omitir y reabrir también se usan desde Planificar.
   revalidatePath("/", "layout");
 }
 

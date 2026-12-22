@@ -1,23 +1,23 @@
+/* Ingreso y errores: solo el cartel, sin hoja debajo. */
 .pagina {
-  max-width: 380px;
+  --papel: var(--cartel);
+  --tinta: var(--cartel-tinta);
+  --tenue: var(--cartel-tenue);
+  width: 100%;
+  max-width: 460px;
   margin: 0 auto;
-  padding: 18vh 20px 48px;
+  padding: 16vh 20px 48px;
+  color: var(--tinta);
 }
 
 .marca {
-  font-family: var(--fuente-titulo), serif;
-  font-size: 44px;
-  font-weight: 600;
-  font-style: italic;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  border-bottom: 1.5px solid var(--tinta);
-  padding-bottom: 14px;
+  font: 800 clamp(3.25rem, 17vw, 5rem) / 0.95 var(--fuente-titulo), serif;
+  letter-spacing: -0.03em;
 }
 
 .bajada {
-  color: var(--tenue);
-  margin: 14px 0 28px;
+  margin: 16px 0 24px;
+  font-size: 17px;
 }
 
 .google {
@@ -26,54 +26,53 @@
 }
 
 .alternativa {
-  margin-top: 24px;
+  margin-top: 16px;
 }
 
 .alternativa > summary {
+  padding: 12px 0;
   cursor: pointer;
-  color: var(--tenue);
-  font-size: 13px;
-  padding: 6px 0;
-  margin-bottom: 10px;
+  font-weight: 500;
 }
 
 .formulario {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .campo {
-  background: var(--papel);
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 12px;
+  background: transparent;
   border: 1.5px solid var(--tinta);
   border-radius: 0;
-  padding: 11px 12px;
   font-size: 16px;
 }
 
 .campo::placeholder {
-  color: var(--regla);
+  color: var(--tenue);
 }
 
 .boton {
+  min-height: 48px;
+  padding: 11px 18px;
   background: var(--tinta);
-  color: var(--papel);
   border: 1.5px solid var(--tinta);
+  color: var(--papel);
   cursor: pointer;
-  font-weight: 500;
-  padding: 12px 16px;
-  margin-top: 6px;
+  font-weight: 600;
 }
 
 .boton:disabled {
   cursor: wait;
-  background: var(--tenue);
-  border-color: var(--tenue);
+  opacity: 0.6;
 }
 
 .mensaje,
 .mensajeError {
   margin-top: 16px;
-  color: var(--tenue);
+  font-weight: 500;
 }
 
 .mensaje:empty,
@@ -82,5 +81,6 @@
 }
 
 .mensajeError {
-  color: var(--egreso);
+  padding-left: 12px;
+  border-left: 4px solid var(--tinta);
 }

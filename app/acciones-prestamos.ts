@@ -27,6 +27,6 @@ export async function registrarPrestamoDesdeWeb(_anterior: ResultadoAccion, form
   if (!validacion.ok) return { ok: false, mensaje: validacion.error };
 
   const mensaje = await registrarPrestamo(validacion.prestamo, `préstamo desde la web: ${validacion.prestamo.persona}`);
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return { ok: true, mensaje };
 }

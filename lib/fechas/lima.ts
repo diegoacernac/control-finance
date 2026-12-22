@@ -23,6 +23,10 @@ export function sumarDias(fechaIso: string, dias: number): string {
   return new Date(base + dias * MS_POR_DIA).toISOString().slice(0, 10);
 }
 
+export function diasEntre(desdeIso: string, hastaIso: string): number {
+  return Math.round((Date.parse(hastaIso) - Date.parse(desdeIso)) / MS_POR_DIA);
+}
+
 export function inicioDeMes(fechaIso: string): string {
   return `${fechaIso.slice(0, 7)}-01`;
 }

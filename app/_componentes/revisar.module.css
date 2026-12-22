@@ -1,0 +1,111 @@
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 14px 16px;
+  background: var(--papel-hundido);
+}
+
+.resumen strong {
+  font-weight: 600;
+}
+
+.ayuda {
+  padding: 10px 0;
+  color: var(--tenue);
+}
+
+.aviso {
+  font-weight: 500;
+}
+
+.casilla {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--regla);
+  cursor: pointer;
+}
+
+.casilla:has(:checked) {
+  background: var(--papel-hundido);
+}
+
+.casilla:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.casilla input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--tinta);
+}
+
+.casilla strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.casilla small {
+  color: var(--tenue);
+  font-size: 14px;
+}
+
+.hija {
+  min-height: 44px;
+  padding-left: 36px;
+  color: var(--tenue);
+}
+
+/* Acompaña al scroll mientras marcas; en el celular ocupa el lugar del menú. */
+.barra {
+  position: sticky;
+  bottom: 0;
+  z-index: 9;
+  display: grid;
+  gap: 10px;
+  padding: 12px 0 calc(14px + env(safe-area-inset-bottom));
+  background: var(--papel);
+  border-top: 2px solid var(--tinta);
+}
+
+.conteo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.frecuentes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.frecuentes button {
+  min-height: 40px;
+  padding: 6px 13px;
+  background: none;
+  border: 1.5px solid var(--tinta);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.frecuentes button[aria-pressed="true"] {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+@media (max-width: 899px) {
+  :global(body):has(.barra) :global([data-capsula]) {
+    display: none;
+  }
+}

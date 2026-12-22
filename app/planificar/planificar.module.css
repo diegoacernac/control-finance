@@ -1,63 +1,33 @@
-.pagina {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 16px 16px 72px;
-  display: grid;
-  gap: 32px;
+.contenido {
+  --franja: light-dark(oklch(0.89 0.075 155), oklch(0.35 0.065 155));
+  --franja-bajo-cero: light-dark(oklch(0.87 0.075 30), oklch(0.37 0.09 25));
 }
 
-.vistaGeneral,
-.columnaPrincipal,
-.columnaLateral {
+.lista,
+.lateral {
   display: grid;
-  gap: 36px;
+  gap: 42px;
   align-content: start;
   min-width: 0;
 }
 
-.titulo {
-  font-family: var(--fuente-titulo), serif;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin-bottom: 10px;
-}
-
 .ayuda {
+  margin: 8px 0;
   color: var(--tenue);
-  font-size: 12px;
-  margin-bottom: 8px;
+  font-size: 14px;
 }
 
-/* Rango y filtro */
+/* Rango de fechas, dentro del cartel */
+
+.rango {
+  padding: 14px var(--margen) 0;
+}
 
 .selector {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px 20px;
-  margin-top: -12px;
-}
-
-.segmentos {
-  display: inline-flex;
-  border: 1px solid var(--tinta);
-}
-
-.segmento {
-  color: var(--tenue);
-  font-size: 13px;
-  padding: 6px 12px;
-  text-decoration: none;
-}
-
-.segmento + .segmento {
-  border-left: 1px solid var(--tinta);
-}
-
-.segmento[aria-current="page"] {
-  background: var(--tinta);
-  color: var(--papel);
+  align-items: center;
+  gap: 4px 20px;
 }
 
 .fechas[open] {
@@ -69,160 +39,160 @@
   flex-wrap: wrap;
   align-items: end;
   gap: 10px 12px;
-  margin-top: 6px;
 }
 
 .formularioFechas > div {
-  flex: 1 1 150px;
+  flex: 1 1 140px;
+  max-width: 220px;
 }
 
-/* Tabla mes a mes: una fila por mes en escritorio, un bloque por mes en el celular. */
+/* Camino de meses: de borde a borde en el celular */
 
-.tabla {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
+.meses {
+  position: relative;
+  margin: 14px calc(var(--margen) * -1) 0;
+  list-style: none;
 }
 
-.tabla th,
-.tabla td {
-  padding: 9px 0 8px 12px;
-  text-align: right;
-  white-space: nowrap;
-  border-bottom: 1px dotted var(--regla);
+.meses > li:not(.eje) {
+  position: relative;
 }
 
-.tabla thead th {
-  color: var(--tenue);
-  font-size: 12px;
-  font-weight: 500;
-  border-bottom: 1.5px solid var(--tinta);
-  white-space: normal;
-  vertical-align: bottom;
+.franja {
+  composes: crece from "../aparicion.module.css";
+  transform-origin: left;
+  position: absolute;
+  inset-block: 0;
+  background: var(--franja);
+  transition: left 0.45s cubic-bezier(0.3, 0.8, 0.3, 1), width 0.45s cubic-bezier(0.3, 0.8, 0.3, 1);
 }
 
-.tabla th:first-child {
-  text-align: left;
-  padding-left: 0;
+/* Crece desde el eje del cero, que en negativo le queda a la derecha. */
+.bajoCero {
+  transform-origin: right;
+  background: var(--franja-bajo-cero);
 }
 
-.tabla tbody th {
-  font-family: var(--fuente-titulo), serif;
+.eje {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  background: var(--tinta);
+  transition: left 0.45s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.meses details {
+  position: relative;
+}
+
+.meses summary {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 10px var(--margen);
+  cursor: pointer;
+  list-style: none;
+}
+
+.meses summary::-webkit-details-marker {
+  display: none;
+}
+
+.meses summary:focus-visible {
+  outline-offset: -4px;
+}
+
+.meses abbr {
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.meses strong {
+  display: block;
   font-size: 16px;
   font-weight: 600;
 }
 
-.tabla tbody th::first-letter {
-  text-transform: uppercase;
+.meses small {
+  font-size: 14px;
 }
 
-.notaMes {
-  display: block;
-  font-family: var(--fuente-datos), monospace;
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--tenue);
-}
-
-.libre {
-  color: var(--ingreso);
-  font-weight: 500;
-}
-
-.negativo {
-  color: var(--egreso);
-  font-weight: 500;
+.verDetalle {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .cierre {
-  font-weight: 600;
+  display: grid;
+  justify-items: end;
 }
 
-.leyendaTabla {
-  color: var(--tenue);
-  font-size: 12px;
-  margin-top: 8px;
+.cierre > :first-child {
+  font-size: 17px;
+  font-weight: 500;
 }
 
-.mesesMovil {
-  display: none;
+.desglose {
+  padding: 0 var(--margen) 14px calc(var(--margen) + 52px);
 }
 
-@media (max-width: 819px) {
-  .tabla { display: none; }
-  .mesesMovil { display: block; }
-
-  .mesesMovil details {
-    border-bottom: 1px solid var(--regla);
-    padding: 6px 0;
-  }
-
-  .mesesMovil summary {
-    cursor: pointer;
-    padding: 8px 0;
-  }
-
-  .mesesMovil summary strong {
-    font-family: var(--fuente-titulo), serif;
-    text-transform: capitalize;
-  }
-
-  .mesesMovil summary span {
-    display: inline-block;
-    margin-left: 12px;
-    font-size: 13px;
-  }
-
-  .mesesMovil dl div {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 4px 8px;
-  }
+.desglose > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
 }
 
 /* Listas laterales */
 
-.totalesGrupo {
-  float: right;
-  font-variant-numeric: tabular-nums;
-  white-space: pre;
-}
-
 .filaSimple {
+  composes: sube from "../aparicion.module.css";
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
   gap: 12px;
+  min-height: 44px;
   padding: 8px 0;
-  border-bottom: 1px dotted var(--regla);
+  border-bottom: 1px solid var(--regla);
 }
 
 .detalleSimple {
   display: block;
   color: var(--tenue);
-  font-size: 12px;
+  font-size: 14px;
 }
 
-@media (min-width: 1000px) {
-  .pagina {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
-    column-gap: 56px;
-    padding-top: 28px;
+@media (min-width: 900px) {
+  .contenido {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: 60px;
   }
 
-  .pagina > header,
-  .selector,
-  .vistaGeneral {
-    grid-column: 1 / -1;
+  .camino {
+    grid-column: 1;
   }
-}
 
-/* El resumen al lado de la tabla solo cuando la tabla entra completa. */
-@media (min-width: 1200px) {
-  .vistaGeneral {
-    grid-template-columns: 320px minmax(0, 1fr);
-    column-gap: 40px;
-    align-items: start;
+  .lista {
+    grid-column: 1;
+  }
+
+  .lateral {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+
+  .meses {
+    margin-inline: 0;
+  }
+
+  .meses summary {
+    padding-inline: 18px;
+  }
+
+  .desglose {
+    padding-inline: 70px 18px;
   }
 }

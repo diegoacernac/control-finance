@@ -17,9 +17,9 @@ Registro de finanzas personales con una frase: `taxi oficina 12.50`, `ayer juan 
 
 ## Web
 
-Arriba hay un campo para anotar un movimiento con el mismo texto que el atajo. En "Últimos registros", cada movimiento se puede editar (monto, fecha, descripción y a qué corresponde) o eliminar.
+"Anotar", en el menú de cualquier pantalla, registra un movimiento con el mismo texto que el atajo. En "Historial", cada movimiento se puede editar (monto, fecha, descripción y a qué corresponde) o eliminar.
 
-La página principal muestra con cuánto cierras el mes, el calendario de pagos y cobros, lo que viene, lo que quedó por revisar, el gasto por categoría y los últimos registros. Solo entra el correo de `CORREO_PROPIETARIO`, con un enlace que llega por correo.
+La página principal muestra cuánto tienes hoy y cuánto tendrías cada día de las próximas seis semanas, lo que te deben, lo que debes, lo que quedó por revisar (se clasifican varios a la vez) y el gasto por categoría. Solo entra el correo de `CORREO_PROPIETARIO`, con un enlace que llega por correo.
 
 Para activarla:
 

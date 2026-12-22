@@ -7,13 +7,13 @@ const ETIQUETA: Record<Tema, string> = { auto: "Auto", claro: "Claro", oscuro: "
 
 export function SelectorTema({ actual }: { actual: Tema }) {
   return (
-    <form className={estilos.selectorTema} aria-label="Tema">
+    <form className={estilos.opciones} aria-label="Tema">
       {TEMAS.map((tema) => (
         <BotonEnviar
           key={tema}
           formAction={cambiarTema.bind(null, tema)}
           aria-pressed={tema === actual}
-          className={estilos.opcionTema}
+          className={estilos.opcion}
         >
           {ETIQUETA[tema]}
         </BotonEnviar>

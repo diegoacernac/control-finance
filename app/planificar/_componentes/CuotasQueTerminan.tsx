@@ -9,7 +9,7 @@ export function CuotasQueTerminan({ cuotas }: { cuotas: PrevistoPlan[] }) {
 
   return (
     <section aria-labelledby="titulo-cuotas">
-      <h2 id="titulo-cuotas" className={estilos.titulo}>
+      <h2 id="titulo-cuotas" className={estilosPanel.titulo}>
         Cuotas que terminan
       </h2>
       <ul className={estilosPanel.lista}>

@@ -14,7 +14,7 @@ type Props = { planeados: PrevistoPlan[]; categorias: OpcionCategoria[]; hoy: st
 export function Planeados({ planeados, categorias, hoy }: Props) {
   return (
     <section aria-labelledby="titulo-planeados">
-      <h2 id="titulo-planeados" className={estilos.titulo}>
+      <h2 id="titulo-planeados" className={estilosPanel.titulo}>
         Planeado
       </h2>
       <p className={estilos.ayuda}>
@@ -26,13 +26,12 @@ export function Planeados({ planeados, categorias, hoy }: Props) {
         <ul className={estilosPanel.lista}>
           {planeados.map((planeado) => (
             <li key={planeado.id} className={estilosPanel.fila}>
-              <span className={estilosPanel.filaFecha}>{diaYMes(planeado.fechaEsperada!)}</span>
               <span className={estilosPanel.filaNombre}>{planeado.nombre}</span>
               <span className={`${estilosPanel.cifra} ${planeado.tipo === "ingreso" ? estilosPanel.ingreso : estilosPanel.egreso}`}>
                 {formatearConSigno(planeado.tipo, restanteCentimos(planeado))}
               </span>
               <div className={estilosPanel.filaDetalle}>
-                {planeado.categoriaNombre}
+                {diaYMes(planeado.fechaEsperada!)} · {planeado.categoriaNombre}
                 {planeado.pagadoCentimos === 0 && (
                   <details className={estilosPanel.confirmar}>
                     <summary className={estilosPanel.botonTexto}>Quitar</summary>
